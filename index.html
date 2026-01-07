@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>シンプルおみくじ</title>
+    <style>
+        /* デザイン部分 */
+        body {
+            font-family: "Hiragino Kaku Gothic ProN", "メイリオ", sans-serif;
+            text-align: center;
+            background-color: #fcefe8; /* 優しい和紙っぽい色 */
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        h1 {
+            color: #d32f2f; /* 鳥居の赤 */
+            margin-bottom: 20px;
+        }
+
+        #result-box {
+            font-size: 3rem;
+            font-weight: bold;
+            margin: 30px 0;
+            min-height: 80px;
+            color: #d32f2f;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        #draw-btn {
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            background-color: #d32f2f;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+            transition: transform 0.1s;
+        }
+
+        #draw-btn:active {
+            transform: scale(0.95);
+        }
+
+        .comment {
+            font-size: 1.1rem;
+            color: #555;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>⛩️ 今日の運勢 ⛩️</h1>
+    
+    <div id="result-box">?</div>
+    <div id="comment-box" class="comment">ボタンを押してね</div>
+    
+    <br>
+    
+    <button id="draw-btn">おみくじを引く</button>
+
+    <script>
+        // ロジック部分
+        const btn = document.getElementById('draw-btn');
+        const resultBox = document.getElementById('result-box');
+        const commentBox = document.getElementById('comment-box');
+
+        // おみくじの中身リスト
+        const fortunes = [
+            { result: "大吉", comment: "最高の1日になりそう！" },
+            { result: "中吉", comment: "いいことあるかも！" },
+            { result: "小吉", comment: "ささやかな幸せを大切に。" },
+            { result: "吉",   comment: "普通が一番の幸せ。" },
+            { result: "末吉", comment: "焦らず進めば道は開ける。" },
+            { result: "凶",   comment: "今日は慎重に行動しよう。" }
+        ];
+
+        btn.addEventListener('click', () => {
+            // ランダムにひとつ選ぶ
+            const randomIndex = Math.floor(Math.random() * fortunes.length);
+            const luck = fortunes[randomIndex];
+
+            // 結果を表示
+            resultBox.textContent = luck.result;
+            commentBox.textContent = luck.comment;
+
+            // 大吉なら文字を大きくする演出
+            if (luck.result === "大吉") {
+                resultBox.style.fontSize = "5rem";
+                resultBox.style.color = "#ff9800"; // 金色っぽく
+            } else {
+                resultBox.style.fontSize = "3rem";
+                resultBox.style.color = "#d32f2f"; // 元の色
+            }
+        });
+    </script>
+</body>
+</html>
